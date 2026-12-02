@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.14.0",
   "description": "Polyglot, model-agnostic cookbook & registry for Golden Paths, DevRel, and Compound Benchmarking / R&D.",
   "scripts": {
     "registry:build": "uv run python tools/registry_cli.py build",
