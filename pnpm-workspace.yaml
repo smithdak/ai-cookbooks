@@ -1,0 +1,9 @@
+packages:
+  - "shared/ts/*"
+  - "golden-paths/*"
+  - "benchmarks/*"
+  - "devrel/*"
+
+allowBuilds:
+  "@biomejs/biome": true
+  esbuild: true

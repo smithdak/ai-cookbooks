@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=../../schemas/recipe.schema.json
+id: rd-001-tool-search-scaling
+track: benchmark
+title: Dynamic Hybrid Tool Search vs. Full Schema Injection (120 Tools)
+summary: Measures candidate recall, schema token overhead, retrieval latency, and estimated cost per task when scaling from full schema injection to hybrid top-k tool routing.
+entry_point: README.md
+status: concluded
+runtime: python
+providers:
+  - provider-agnostic
+  - gemini
+  - claude
+categories:
+  - tool-use-mcp
+  - cost-latency
+tags:
+  - bm25
+  - tool-discovery
+  - pareto
+  - mcp
+authors:
+  - smithdak
+created: "2026-12-02"
+last_verified: "2026-12-02"
+builds_on: []
+supersedes: []
+benchmark:
+  question: Does hybrid lexical + char-ngram top-k tool retrieval preserve >=95% target recall while cutting schema token cost by >80% at 120 tools?
+  hypothesis: Retrieving top-10 candidate tools with hybrid BM25 + character trigram scoring will cut prompt schema tokens by >85% at sub-millisecond local retrieval overhead while maintaining >=95% recall.
+  verdict: adopted
+  key_finding: Hybrid BM25 + trigram retrieval (k=10) reaches 100.0% recall across 48 multi-domain queries while cutting input tokens 88.8% and estimated turn cost 84.8% vs. full 120-tool injection, justifying promotion to gp-hybrid-tool-router.
+  repro_command: uv run python benchmarks/rd-001-tool-search-scaling/bench.py --run-id 2026-12-02
+  latest_run: runs/2026-12-02/metrics.json
+  headline_metrics:
+    input_token_reduction: "-88.8%"
+    cost_reduction: "-84.8%"
+    hybrid_top10_recall: "100.0%"
+    retrieval_p50_ms: "1.35ms"

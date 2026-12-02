@@ -1,0 +1,29 @@
+{
+  "name": "ai-cookbooks",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Polyglot, model-agnostic cookbook & registry for Golden Paths, DevRel, and Compound Benchmarking / R&D.",
+  "scripts": {
+    "registry:build": "uv run python tools/registry_cli.py build",
+    "registry:validate": "uv run python tools/registry_cli.py validate",
+    "registry:check": "uv run python tools/registry_cli.py build --check && uv run python tools/registry_cli.py validate",
+    "registry:stale": "uv run python tools/registry_cli.py stale",
+    "lint:py": "uv run ruff check .",
+    "format:py": "uv run ruff format .",
+    "lint:ts": "biome check .",
+    "format:ts": "biome check --write .",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test:py": "uv run pytest",
+    "test:ts": "pnpm -r --if-present test",
+    "check": "pnpm registry:check && pnpm lint:py && pnpm lint:ts && pnpm typecheck",
+    "test": "pnpm test:py && pnpm test:ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

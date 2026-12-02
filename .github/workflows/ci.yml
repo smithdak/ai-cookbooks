@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    # Weekly Monday 09:00 UTC staleness check for canonical Golden Paths
+    - cron: "0 9 * * 1"
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+
+      - name: Install Python workspace
+        run: uv sync --frozen
+
+      - name: Install TypeScript workspace
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify registry sync, schemas, graph edges, and secrets
+        run: pnpm registry:check
+
+      - name: Lint Python & notebooks (ruff)
+        run: pnpm lint:py
+
+      - name: Lint & format check TypeScript/JSON (biome)
+        run: pnpm lint:ts
+
+      - name: Typecheck TypeScript packages
+        run: pnpm typecheck
+
+      - name: Run Python and TypeScript test suites
+        run: pnpm test
+
+      - name: Check Golden Path freshness
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            uv run python tools/registry_cli.py stale --fail-on-stale
+          else
+            uv run python tools/registry_cli.py stale
+          fi

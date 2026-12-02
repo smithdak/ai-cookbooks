@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Compiled Cookbook Registry Schema",
+  "description": "Schema for the compiled root registry.yaml / registry.json.",
+  "type": "object",
+  "required": ["schema_version", "counts", "recipes"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "counts": {
+      "type": "object",
+      "required": ["total", "golden-path", "benchmark", "devrel"],
+      "additionalProperties": false,
+      "properties": {
+        "total": { "type": "integer", "minimum": 0 },
+        "golden-path": { "type": "integer", "minimum": 0 },
+        "benchmark": { "type": "integer", "minimum": 0 },
+        "devrel": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "recipes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "track",
+          "path",
+          "title",
+          "summary",
+          "entry_point",
+          "status",
+          "runtime",
+          "providers",
+          "categories",
+          "authors",
+          "created",
+          "last_verified"
+        ],
+        "properties": {
+          "path": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

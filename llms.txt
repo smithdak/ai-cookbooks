@@ -1,0 +1,29 @@
+# AI Cookbooks Registry (llms.txt)
+
+> Machine-optimized index of canonical Golden Paths, Compound R&D Benchmarks, and DevRel Guides. Read this file first before scanning folders.
+
+Total recipes: 3 (Golden Paths: 1, Benchmarks: 1, DevRel: 1)
+
+## Golden Paths (Canonical Production Patterns)
+
+- [gp-hybrid-tool-router] **Production Hybrid Tool Router (TypeScript)** (`canonical` | `typescript` | provider-agnostic)
+  - Path: `golden-paths/gp-hybrid-tool-router/README.md` | Categories: tool-use-mcp, agent-patterns
+  - Summary: Canonical pattern for scaling AI agents past 30+ tools using BM25 + character trigram fusion, optional semantic embedding hooks, pinned tools, and hard token budget guards.
+  - Use when: Your agent exposes >30 tools or connects to 3+ MCP servers where full schema injection inflates cost and degrades tool selection.
+  - Avoid when: You have <20 static tools (passing all schemas directly with prompt caching is simpler and faster).
+  - Proven by: rd-001-tool-search-scaling
+
+## Benchmarks & R&D Log (Measured Findings)
+
+- [rd-001-tool-search-scaling] **Dynamic Hybrid Tool Search vs. Full Schema Injection (120 Tools)** (`concluded` | `python` | provider-agnostic, gemini, claude)
+  - Path: `benchmarks/rd-001-tool-search-scaling/README.md` | Categories: tool-use-mcp, cost-latency
+  - Summary: Measures candidate recall, schema token overhead, retrieval latency, and estimated cost per task when scaling from full schema injection to hybrid top-k tool routing.
+  - Verdict: `adopted` — Hybrid BM25 + trigram retrieval (k=10) reaches 100.0% recall across 48 multi-domain queries while cutting input tokens 88.8% and estimated turn cost 84.8% vs. full 120-tool injection, justifying promotion to gp-hybrid-tool-router.
+  - Latest Run: `benchmarks/rd-001-tool-search-scaling/runs/2026-12-02/metrics.json`
+
+## DevRel Guides & Playbooks
+
+- [dr-mcp-eval-loop] **Build an Automated Eval Loop for Your MCP Tool Catalog in 15 Minutes** (`active` | `polyglot` | provider-agnostic)
+  - Path: `devrel/dr-mcp-eval-loop/README.md` | Categories: tool-use-mcp, evals-benchmarks
+  - Summary: Step-by-step walkthrough for testing tool descriptions, routing recall, and schema token budgets in CI before shipping an MCP server.
+  - Difficulty: `intermediate` (15 min)

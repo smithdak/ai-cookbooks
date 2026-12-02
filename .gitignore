@@ -1,0 +1,22 @@
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / TypeScript
+node_modules/
+dist/
+coverage/
+
+# Scratch & temporary review outputs (e.g., stripped notebooks)
+tmp/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "benchmark_id": "rd-001-tool-search-scaling",
+  "run_id": "2026-12-02",
+  "git_sha": "uncommitted",
+  "mode": "offline-fixture",
+  "dataset": {
+    "name": "enterprise-120-tools-48-queries-v1",
+    "cases": 48,
+    "hash": "sha256:270c3ec3c7efd56f"
+  },
+  "variants": [
+    {
+      "name": "full-schema-120-tools",
+      "provider": "provider-agnostic",
+      "model_exact": "offline-retriever-v1+blended-1.25-per-1m",
+      "metrics": {
+        "pass_rate": 1.0,
+        "p50_latency_ms": 0.0,
+        "p95_latency_ms": 0.0,
+        "avg_tools_injected": 120.0,
+        "avg_input_tokens": 15220.0,
+        "avg_output_tokens": 180.0,
+        "cost_per_task_usd": 0.019925
+      },
+      "config": {
+        "mode": "full",
+        "top_k": 120,
+        "catalog_size": 120
+      }
+    },
+    {
+      "name": "bm25-top-10",
+      "provider": "provider-agnostic",
+      "model_exact": "offline-retriever-v1+blended-1.25-per-1m",
+      "metrics": {
+        "pass_rate": 1.0,
+        "p50_latency_ms": 0.078,
+        "p95_latency_ms": 0.106,
+        "avg_tools_injected": 11.85,
+        "avg_input_tokens": 1701.8,
+        "avg_output_tokens": 180.0,
+        "cost_per_task_usd": 0.003027
+      },
+      "config": {
+        "mode": "bm25",
+        "top_k": 10,
+        "catalog_size": 120
+      }
+    },
+    {
+      "name": "hybrid-bm25-trigram-top-10",
+      "provider": "provider-agnostic",
+      "model_exact": "offline-retriever-v1+blended-1.25-per-1m",
+      "metrics": {
+        "pass_rate": 1.0,
+        "p50_latency_ms": 1.352,
+        "p95_latency_ms": 1.594,
+        "avg_tools_injected": 11.9,
+        "avg_input_tokens": 1707.0,
+        "avg_output_tokens": 180.0,
+        "cost_per_task_usd": 0.003034
+      },
+      "config": {
+        "mode": "hybrid",
+        "top_k": 10,
+        "catalog_size": 120
+      }
+    }
+  ],
+  "notes": "Evaluates retrieval recall and schema token cost across 120 tools / 12 domains. Prompt cost uses blended mid-tier pricing ($1.25/1M in, $5.00/1M out)."
+}

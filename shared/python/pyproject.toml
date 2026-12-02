@@ -1,0 +1,13 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cookbook-kit"
+version = "0.1.0"
+description = "Thin shared utilities for AI Cookbooks benchmarks and golden paths."
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["cookbook_kit"]

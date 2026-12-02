@@ -1,0 +1,14 @@
+{
+  "name": "@cookbook/dr-mcp-eval-loop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@cookbook/kit": "workspace:*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "eval": "tsx src/eval_loop.ts"
+  }
+}

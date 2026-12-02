@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../schemas/recipe.schema.json
+id: dr-mcp-eval-loop
+track: devrel
+title: Build an Automated Eval Loop for Your MCP Tool Catalog in 15 Minutes
+summary: Step-by-step walkthrough for testing tool descriptions, routing recall, and schema token budgets in CI before shipping an MCP server.
+entry_point: README.md
+status: active
+runtime: polyglot
+providers:
+  - provider-agnostic
+categories:
+  - tool-use-mcp
+  - evals-benchmarks
+tags:
+  - mcp
+  - ci
+  - quickstart
+  - evals
+authors:
+  - smithdak
+created: "2026-12-02"
+last_verified: "2026-12-02"
+derived_from:
+  - gp-hybrid-tool-router
+  - rd-001-tool-search-scaling
+devrel:
+  slug: mcp-eval-loop-quickstart
+  difficulty: intermediate
+  estimated_minutes: 15
+  audience:
+    - ai-engineers
+    - mcp-authors
+  prerequisites:
+    - Node 22+ & pnpm
+    - Python 3.12+ & uv
+  external_links:
+    blog: ""
+    video: ""
+    demo: ""
+    docs: ""

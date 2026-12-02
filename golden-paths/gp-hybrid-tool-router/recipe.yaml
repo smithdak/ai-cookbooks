@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../../schemas/recipe.schema.json
+id: gp-hybrid-tool-router
+track: golden-path
+title: Production Hybrid Tool Router (TypeScript)
+summary: Canonical pattern for scaling AI agents past 30+ tools using BM25 + character trigram fusion, optional semantic embedding hooks, pinned tools, and hard token budget guards.
+entry_point: README.md
+status: canonical
+runtime: typescript
+providers:
+  - provider-agnostic
+categories:
+  - tool-use-mcp
+  - agent-patterns
+tags:
+  - mcp
+  - bm25
+  - tool-discovery
+  - typescript
+authors:
+  - smithdak
+created: "2026-12-02"
+last_verified: "2026-12-02"
+proven_by:
+  - rd-001-tool-search-scaling
+supersedes: []
+skills:
+  - skills/cookbook-lookup/SKILL.md
+golden_path:
+  verify_command: pnpm --filter @cookbook/gp-hybrid-tool-router test
+  verify_ttl_days: 90
+  tested_models:
+    - provider-agnostic
+  use_when: Your agent exposes >30 tools or connects to 3+ MCP servers where full schema injection inflates cost and degrades tool selection.
+  avoid_when: You have <20 static tools (passing all schemas directly with prompt caching is simpler and faster).
