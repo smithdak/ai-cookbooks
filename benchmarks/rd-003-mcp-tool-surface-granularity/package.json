@@ -1,0 +1,14 @@
+{
+  "name": "@cookbook/rd-003-mcp-tool-surface-granularity",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@cookbook/kit": "workspace:*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "bench": "tsx src/bench.ts"
+  }
+}

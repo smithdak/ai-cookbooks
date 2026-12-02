@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "benchmark_id": "rd-003-mcp-tool-surface-granularity",
+  "run_id": "2026-12-02",
+  "mode": "offline-fixture",
+  "dataset": {
+    "name": "mcp-app-commerce-24-caps-36-sessions-v1",
+    "cases": 36,
+    "hash": "sha256:66b17a6567944017"
+  },
+  "variants": [
+    {
+      "name": "discrete-24-tools",
+      "provider": "provider-agnostic",
+      "model_exact": "offline-schema-sim-v1+blended-1.25-per-1m",
+      "config": {
+        "surface": "discrete-24",
+        "exposed_tool_count": 24,
+        "per_turn_schema_tokens": 2192
+      },
+      "metrics": {
+        "pass_rate": 1,
+        "first_try_payload_validity": 1,
+        "exposed_tool_count": 24,
+        "per_turn_schema_tokens": 2192,
+        "avg_turns_per_task": 3.5,
+        "avg_discovery_turns": 0,
+        "p50_latency_ms": 0.004,
+        "p95_latency_ms": 0.017,
+        "avg_input_tokens": 10796,
+        "avg_effective_cached_input_tokens": 5852,
+        "avg_output_tokens": 227.5,
+        "cost_per_task_usd": 0.014632,
+        "cached_cost_per_task_usd": 0.008452
+      }
+    },
+    {
+      "name": "polymorphic-app-rpc-3-tools",
+      "provider": "provider-agnostic",
+      "model_exact": "offline-schema-sim-v1+blended-1.25-per-1m",
+      "config": {
+        "surface": "polymorphic-rpc",
+        "exposed_tool_count": 3,
+        "per_turn_schema_tokens": 287
+      },
+      "metrics": {
+        "pass_rate": 1,
+        "first_try_payload_validity": 1,
+        "exposed_tool_count": 3,
+        "per_turn_schema_tokens": 287,
+        "avg_turns_per_task": 5.06,
+        "avg_discovery_turns": 1.56,
+        "p50_latency_ms": 0.01,
+        "p95_latency_ms": 0.023,
+        "avg_input_tokens": 9795.4,
+        "avg_effective_cached_input_tokens": 7955.8,
+        "avg_output_tokens": 328.6,
+        "cost_per_task_usd": 0.013887,
+        "cached_cost_per_task_usd": 0.011588
+      }
+    },
+    {
+      "name": "hybrid-6-core-plus-rpc-8-tools",
+      "provider": "provider-agnostic",
+      "model_exact": "offline-schema-sim-v1+blended-1.25-per-1m",
+      "config": {
+        "surface": "hybrid-6-core-rpc",
+        "exposed_tool_count": 8,
+        "per_turn_schema_tokens": 798
+      },
+      "metrics": {
+        "pass_rate": 1,
+        "first_try_payload_validity": 1,
+        "exposed_tool_count": 8,
+        "per_turn_schema_tokens": 798,
+        "avg_turns_per_task": 3.94,
+        "avg_discovery_turns": 0.44,
+        "p50_latency_ms": 0.007,
+        "p95_latency_ms": 0.016,
+        "avg_input_tokens": 7995.9,
+        "avg_effective_cached_input_tokens": 5456.6,
+        "avg_output_tokens": 256.4,
+        "cost_per_task_usd": 0.011277,
+        "cached_cost_per_task_usd": 0.008103
+      }
+    }
+  ],
+  "notes": "Compares 24 discrete typed MCP tools, 3-tool polymorphic app_rpc + inspect, and hybrid 6-core + app_rpc across 1-turn, 4-turn, and 10-turn sessions."
+}

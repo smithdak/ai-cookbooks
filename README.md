@@ -57,11 +57,13 @@ uv run python tools/registry_cli.py strip-nb path/to/notebook.ipynb
 |---|---|---|---|---|---|
 | [`gp-hybrid-tool-router`](./golden-paths/gp-hybrid-tool-router/README.md) | Production Hybrid Tool Router (TypeScript) | `typescript` | `canonical` | `rd-001-tool-search-scaling` | 2026-12-02 |
 
-### Benchmarks & R&D Log (1)
+### Benchmarks & R&D Log (3)
 
 | ID | Title | Runtime | Verdict | Key Finding | Verified |
 |---|---|---|---|---|---|
 | [`rd-001-tool-search-scaling`](./benchmarks/rd-001-tool-search-scaling/README.md) | Dynamic Hybrid Tool Search vs. Full Schema Injection (120 Tools) | `python` | `adopted` | Hybrid BM25 + trigram retrieval (k=10) reaches 100.0% recall across 48 multi-domain queries while cutting input tokens 88.8% and estimated turn cost 84.8% vs. full 120-tool injection, justifying promotion to gp-hybrid-tool-router. | 2026-12-02 |
+| [`rd-002-skill-trigger-precision`](./benchmarks/rd-002-skill-trigger-precision/README.md) | Skill Trigger Precision & Recall Across Catalog Scale (15-80 Skills) | `python` | `nuanced` | At 80 skills (offline baseline), terse frontmatter drops to 65.0% pass (80.0% FPR); negative-bounded descriptions reach 100.0% recall (81.7% pass) but bloat prompt tokens to 4,086; combining negative boundaries + top-8 pre-routing hits 95.0% pass (20.0% FPR) while cutting tokens 84.9% to 617. Append live Gemini/Claude/OpenAI runs via --mode live-api. | 2026-12-02 |
+| [`rd-003-mcp-tool-surface-granularity`](./benchmarks/rd-003-mcp-tool-surface-granularity/README.md) | Polymorphic app_rpc vs. Discrete MCP Tools vs. Hybrid Surface (24 Capabilities) | `typescript` | `nuanced` | Across 36 multi-turn MCP App/commerce sessions (offline baseline), pure polymorphic app_rpc cuts schema tokens 86.9% (287 vs 2,192) but adds 1.56 discovery turns, saving only 5.1% total cost; hybrid (6 core typed tools + inspect/app_rpc) cuts schema tokens 63.6%, cuts discovery turns 71.8% vs polymorphic, and wins total session cost (-22.9% vs discrete, -18.8% vs polymorphic). Append live provider runs via --mode live-api. | 2026-12-02 |
 
 ### DevRel Guides (1)
 

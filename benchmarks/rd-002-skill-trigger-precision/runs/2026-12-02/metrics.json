@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0",
+  "benchmark_id": "rd-002-skill-trigger-precision",
+  "run_id": "2026-12-02",
+  "git_sha": "c4cf32a",
+  "mode": "offline-fixture",
+  "dataset": {
+    "name": "enterprise-dxp-mcp-80-skills-60-prompts-v1",
+    "cases": 60,
+    "hash": "sha256:ccec564f1196b732"
+  },
+  "variants": [
+    {
+      "name": "terse-15-skills",
+      "provider": "provider-agnostic",
+      "model_exact": "offline-bm25-boundary-v1",
+      "metrics": {
+        "pass_rate": 0.8913,
+        "trigger_precision": 1.0,
+        "trigger_recall": 0.8387,
+        "trigger_f1": 0.9123,
+        "false_positive_rate": 0.0,
+        "cross_skill_mistriggers": 0.0,
+        "p50_latency_ms": 0.016,
+        "p95_latency_ms": 0.024,
+        "frontmatter_tokens": 291,
+        "avg_input_tokens": 488.3,
+        "avg_output_tokens": 45.0,
+        "cost_per_task_usd": 0.000835,
+        "cases_evaluated": 46
+      },
+      "config": {
+        "catalog_size": 15,
+        "style": "terse",
+        "preroute_top_k": null
+      }
+    },
+    {
+      "name": "bounded-15-skills",
+      "provider": "provider-agnostic",
+      "model_exact": "offline-bm25-boundary-v1",
+      "metrics": {
+        "pass_rate": 0.9565,
+        "trigger_precision": 0.9394,
+        "trigger_recall": 1.0,
+        "trigger_f1": 0.9688,
+        "false_positive_rate": 0.1333,
+        "cross_skill_mistriggers": 0.0,
+        "p50_latency_ms": 0.038,
+        "p95_latency_ms": 0.063,
+        "frontmatter_tokens": 1007,
+        "avg_input_tokens": 1204.3,
+        "avg_output_tokens": 45.0,
+        "cost_per_task_usd": 0.00173,
+        "cases_evaluated": 46
+      },
+      "config": {
+        "catalog_size": 15,
+        "style": "bounded",
+        "preroute_top_k": null
+      }
+    },
+    {
+      "name": "terse-40-skills",
+      "provider": "provider-agnostic",
+      "model_exact": "offline-bm25-boundary-v1",
+      "metrics": {
+        "pass_rate": 0.85,
+        "trigger_precision": 0.8298,
+        "trigger_recall": 0.8667,
+        "trigger_f1": 0.8478,
+        "false_positive_rate": 0.2,
+        "cross_skill_mistriggers": 5.0,
+        "p50_latency_ms": 0.037,
+        "p95_latency_ms": 0.059,
+        "frontmatter_tokens": 793,
+        "avg_input_tokens": 990.9,
+        "avg_output_tokens": 45.0,
+        "cost_per_task_usd": 0.001464,
+        "cases_evaluated": 60
+      },
+      "config": {
+        "catalog_size": 40,
+        "style": "terse",
+        "preroute_top_k": null
+      }
+    },
+    {
+      "name": "bounded-40-skills",
+      "provider": "provider-agnostic",
+      "model_exact": "offline-bm25-boundary-v1",
+      "metrics": {
+        "pass_rate": 0.85,
+        "trigger_precision": 0.8333,
+        "trigger_recall": 1.0,
+        "trigger_f1": 0.9091,
+        "false_positive_rate": 0.6,
+        "cross_skill_mistriggers": 0.0,
+        "p50_latency_ms": 0.084,
+        "p95_latency_ms": 0.116,
+        "frontmatter_tokens": 2229,
+        "avg_input_tokens": 2426.9,
+        "avg_output_tokens": 45.0,
+        "cost_per_task_usd": 0.003259,
+        "cases_evaluated": 60
+      },
+      "config": {
+        "catalog_size": 40,
+        "style": "bounded",
+        "preroute_top_k": null
+      }
+    },
+    {
+      "name": "terse-80-skills",
+      "provider": "provider-agnostic",
+      "model_exact": "offline-bm25-boundary-v1",
+      "metrics": {
+        "pass_rate": 0.65,
+        "trigger_precision": 0.6316,
+        "trigger_recall": 0.8,
+        "trigger_f1": 0.7059,
+        "false_positive_rate": 0.8,
+        "cross_skill_mistriggers": 9.0,
+        "p50_latency_ms": 0.064,
+        "p95_latency_ms": 0.097,
+        "frontmatter_tokens": 1642,
+        "avg_input_tokens": 1839.9,
+        "avg_output_tokens": 45.0,
+        "cost_per_task_usd": 0.002525,
+        "cases_evaluated": 60
+      },
+      "config": {
+        "catalog_size": 80,
+        "style": "terse",
+        "preroute_top_k": null
+      }
+    },
+    {
+      "name": "bounded-80-skills",
+      "provider": "provider-agnostic",
+      "model_exact": "offline-bm25-boundary-v1",
+      "metrics": {
+        "pass_rate": 0.8167,
+        "trigger_precision": 0.8036,
+        "trigger_recall": 1.0,
+        "trigger_f1": 0.8911,
+        "false_positive_rate": 0.7333,
+        "cross_skill_mistriggers": 0.0,
+        "p50_latency_ms": 0.153,
+        "p95_latency_ms": 0.21,
+        "frontmatter_tokens": 3888,
+        "avg_input_tokens": 4085.9,
+        "avg_output_tokens": 45.0,
+        "cost_per_task_usd": 0.005332,
+        "cases_evaluated": 60
+      },
+      "config": {
+        "catalog_size": 80,
+        "style": "bounded",
+        "preroute_top_k": null
+      }
+    },
+    {
+      "name": "bounded-80-prerouted-top8",
+      "provider": "provider-agnostic",
+      "model_exact": "offline-bm25-boundary-v1",
+      "metrics": {
+        "pass_rate": 0.95,
+        "trigger_precision": 0.9375,
+        "trigger_recall": 1.0,
+        "trigger_f1": 0.9677,
+        "false_positive_rate": 0.2,
+        "cross_skill_mistriggers": 0.0,
+        "p50_latency_ms": 0.304,
+        "p95_latency_ms": 0.403,
+        "frontmatter_tokens": 436.6,
+        "avg_input_tokens": 616.6,
+        "avg_output_tokens": 45.0,
+        "cost_per_task_usd": 0.000996,
+        "cases_evaluated": 60
+      },
+      "config": {
+        "catalog_size": 80,
+        "style": "bounded",
+        "preroute_top_k": 8
+      }
+    }
+  ],
+  "notes": "Compares terse vs. negative-bounded SKILL.md frontmatter across 15, 40, and 80 skills, plus top-8 hybrid pre-routing (building on rd-001-tool-search-scaling)."
+}

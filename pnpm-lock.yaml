@@ -182,6 +182,12 @@ importers:
         specifier: ^3.0.5
         version: 3.2.7(@types/node@22.20.7)(tsx@4.23.15)
 
+  benchmarks/rd-003-mcp-tool-surface-granularity:
+    dependencies:
+      '@cookbook/kit':
+        specifier: workspace:*
+        version: link:../../shared/ts/cookbook-kit
+
   devrel/dr-mcp-eval-loop:
     dependencies:
       '@cookbook/kit':
